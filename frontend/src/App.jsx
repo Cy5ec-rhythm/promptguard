@@ -1,3 +1,5 @@
+import BackendStatus from './components/BackendStatus'
+
 const CHECKS = [
   { id: 'LLM01', name: 'Prompt injection' },
   { id: 'LLM01', name: 'Indirect prompt injection' },
@@ -10,7 +12,10 @@ const CHECKS = [
 function App() {
   return (
     <main className="mx-auto max-w-3xl px-6 py-16">
-      <p className="font-mono text-sm text-emerald-400">In development</p>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <p className="font-mono text-sm text-emerald-400">In development</p>
+        <BackendStatus />
+      </div>
 
       <h1 className="mt-3 text-4xl font-semibold text-white">PromptGuard</h1>
 
