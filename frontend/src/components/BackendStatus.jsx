@@ -3,8 +3,13 @@ import { checkBackend } from '../services/api'
 
 const CHECK_EVERY_MS = 5000
 
+// The hosted backend sleeps when idle, so allow it time to start.
+// The local backend never sleeps, so report it as offline at once.
+const WAKE_LIMIT_MS = import.meta.env.PROD ? 90000 : 0
+
 const STATES = {
   checking: { label: 'Checking backend', dot: 'bg-slate-500' },
+  waking: { label: 'Waking up the server', dot: 'bg-amber-400' },
   online: { label: 'Backend online', dot: 'bg-emerald-400' },
   offline: { label: 'Backend offline', dot: 'bg-red-500' },
 }
@@ -14,6 +19,7 @@ function BackendStatus() {
 
   useEffect(() => {
     const controller = new AbortController()
+    const startedAt = Date.now()
     let timer
 
     async function check() {
@@ -26,7 +32,12 @@ function BackendStatus() {
 
       if (controller.signal.aborted) return
 
-      setState(online ? 'online' : 'offline')
+      const mayBeWaking = Date.now() - startedAt < WAKE_LIMIT_MS
+      if (online) {
+        setState('online')
+      } else {
+        setState(mayBeWaking ? 'waking' : 'offline')
+      }
       timer = setTimeout(check, CHECK_EVERY_MS)
     }
 

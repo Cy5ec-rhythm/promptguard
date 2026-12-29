@@ -13,7 +13,7 @@ export async function checkBackend(signal) {
 
 // Returns the simulated report. Rejects anything not marked as simulated.
 export async function getDemoScan() {
-  const response = await api.get('/api/demo/scan')
+  const response = await api.get('/api/demo/scan', { timeout: 90000 })
   if (response.data?.simulated !== true) {
     throw new Error('The demo returned an unexpected response.')
   }

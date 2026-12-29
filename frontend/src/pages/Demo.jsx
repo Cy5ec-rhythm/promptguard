@@ -92,7 +92,7 @@ function Demo() {
         disabled={loading}
         className="mt-6 rounded-md bg-emerald-400 px-4 py-2 text-sm font-medium text-slate-950 hover:bg-emerald-300 disabled:cursor-wait disabled:opacity-60"
       >
-        {loading ? 'Running demo scan' : 'Run demo scan'}
+        {loading ? 'Running (first run can take a minute)' : 'Run demo scan'}
       </button>
 
       {status === 'error' && (
