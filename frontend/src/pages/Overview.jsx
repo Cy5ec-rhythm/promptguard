@@ -27,7 +27,7 @@ function Overview() {
         to="/demo"
         className="mt-6 inline-block rounded-md bg-emerald-400 px-4 py-2 text-sm font-medium text-slate-950 hover:bg-emerald-300"
       >
-        See the demo plan
+        Try the demo
       </Link>
 
       <h2 className="mt-12 text-lg font-medium text-white">Planned checks</h2>

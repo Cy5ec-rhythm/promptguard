@@ -10,3 +10,12 @@ export async function checkBackend(signal) {
   const response = await api.get('/api/health', { signal })
   return response.data?.status === 'ok'
 }
+
+// Returns the simulated report. Rejects anything not marked as simulated.
+export async function getDemoScan() {
+  const response = await api.get('/api/demo/scan')
+  if (response.data?.simulated !== true) {
+    throw new Error('The demo returned an unexpected response.')
+  }
+  return response.data
+}
